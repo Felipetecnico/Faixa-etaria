@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Verificar Faixa Etária</title>
+    <style>
+        body {
+            background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9WMExovtwDnuydiig5zNbLCavzcoiMZu8Eg&s);
+            background-size: 1260px;
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+        input, button {
+            padding: 8px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        #resultado {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        #verificacao {
+            background-color: rgb(248, 248, 240);
+            width: 300px;
+color: black;
+        }
+#verificacao2 {
+            background-color: rgb(250, 250, 248);
+            width: 150px;
+            
+        }
+
+
+
+    </style>
+</head>
+<body>
+
+    <div id="verificacao"><h2>Verifique sua Faixa Etária</h2></div>
+    
+    <div id="verificacao2"><label for="anoNascimento">Ano de Nascimento:</label><br></div>
+    <input type="number" id="anoNascimento" placeholder="Ex: 2005"><br>
+    <button onclick="verificarIdade()">Verificar</button>
+
+    <div id="resultado"></div>
+
+    <script>
+        function verificarIdade() {
+            const anoNascimento = parseInt(document.getElementById("anoNascimento").value);
+            const anoAtual = new Date().getFullYear();
+            const resultado = document.getElementById("resultado");
+
+            if (isNaN(anoNascimento) || anoNascimento > anoAtual || anoNascimento < 1900) {
+                resultado.textContent = "Por favor, insira um ano de nascimento válido.";
+                return;
+            }
+
+            const idade = anoAtual - anoNascimento;
+            let faixaEtaria = "";
+
+            if (idade <= 12) {
+                faixaEtaria = "Criança";
+            } else if (idade <= 17) {
+                faixaEtaria = "Jovem";
+            } else if (idade <= 59) {
+                faixaEtaria = "Adulto";
+            } else {
+                faixaEtaria = "Idoso";
+            }
+
+            resultado.textContent = `Você tem ${idade} anos e é classificado como: ${faixaEtaria}.`;
+        }
+    </script>
+
+</body>
+</html>
